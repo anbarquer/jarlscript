@@ -1,0 +1,73 @@
+// JarlScript grammar. Each statement sits on its own line, so newlines matter.
+start: _NL* block _NL*
+block: _START _NL+ (stmt _NL+)* _END
+
+?stmt: "fistro" NAME "=" expr -> declare
+    | NAME "=" expr -> assign
+    | var "++" -> incr
+    | var "--" -> decr
+    | postfix "[" expr "]" "=" expr -> set_item
+    | _SAY expr -> print_
+    | _TRY _NL+ block handler+ -> try_
+    | expr -> print_
+
+// A bare "no puedor:" catches any exception.
+handler: NO_PUEDOR [NAME] ":" _NL+ block
+
+// Precedence from lowest to highest: || && ! then comparisons, + - ^, * / %, unary -, l[i]
+// Input takes the whole expression after it as the prompt, so inside a bigger
+// expression it needs parentheses or a call: entero(¿comor?: 'Edad: ') + 1
+?expr: or_expr
+    | "¿comor?:" [expr] -> input
+?or_expr: and_expr
+    | or_expr "||" and_expr -> or_
+?and_expr: not_expr
+    | and_expr "&&" not_expr -> and_
+?not_expr: comparison
+    | "!" not_expr -> not_
+// Comparisons don't chain: 1 < 2 < 3 is a syntax error.
+?comparison: sum
+    | sum "==" sum -> eq
+    | sum "!=" sum -> ne
+    | sum "<" sum -> lt
+    | sum ">" sum -> gt
+    | sum "<=" sum -> le
+    | sum ">=" sum -> ge
+?sum: product
+    | sum "+" product -> add
+    | sum "-" product -> sub
+    | sum "^" product -> xor
+?product: unary
+    | product "*" unary -> mul
+    | product "/" unary -> div
+    | product "%" unary -> mod
+?unary: postfix
+    | "-" unary -> neg
+?postfix: atom
+    | postfix "[" expr "]" -> index
+?atom: "jarl" -> true
+    | "cobarde" -> false
+    | NUMBER -> number
+    | STRING -> string
+    | "{" [expr ("," expr)*] "}" -> set_
+    | "[" [expr ("," expr)*] "]" -> list_
+    | NAME "(" [expr ("," expr)*] ")" -> call
+    | var
+    | "(" expr ")"
+var: NAME
+
+// Beat NAME, which would otherwise take "al" and "hasta".
+_START.2: "al ataquer"
+_END.2: "hasta luego lucas"
+_SAY.2: "te habla un hombre malo de la pradera:"
+_TRY.2: "te das cuen"
+// Swallows the newlines before it, so after a block's hasta luego lucas the parser
+// can tell a handler from the next statement with one token of lookahead.
+NO_PUEDOR.2: /(\r?\n[ \t]*)+no puedor/
+NUMBER: /\d+(\.\d+)?/
+// Single quotes. Escapes: \' \\ \n. A string can't span lines.
+STRING: /'(\\[\\'n]|[^\\'\n])*'/
+// Unicode letters are allowed, so año is a valid name.
+NAME: /[^\W\d]\w*/
+_NL: /\r?\n/
+%ignore /[ \t]+/

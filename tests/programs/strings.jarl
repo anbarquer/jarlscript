@@ -1,0 +1,26 @@
+al ataquer
+fistro t = 'hola mundo'
+t
+t - 'o'
+reemplazar(t, 'o', 'a')
+'Ajare: ' + 20
+1 + 2 + 'a'
+'a' + 1 + 2
+'x' + jarl + 2.5
+'it\'s' + ' a\\b'
+'línea1\nlínea2'
+''
+'abeja' < 'casa'
+'a' == 'a'
+'a' != 'b'
+1 == 1.0
+entero('-42') + 1
+entero(3.9)
+entero(-3.9)
+decimal('2.5') * 2
+decimal(3)
+texto(4.0) + texto(cobarde)
+booleano('jarl') && booleano(cobarde)
+fistro entero = 5
+entero(entero)
+hasta luego lucas
