@@ -112,6 +112,11 @@ Eighth iteration
 	- VariableCobarde: non declared variable.
 	- TipoPecador: operation on the wrong types, e.g. 1 + [1].
 	- PecadorDesconocido: non declared function.
+- The te das cuen body is a block of its own (al ataquer ... hasta luego lucas), like every other block.
+- Any number of no puedor Name: handlers, checked in order. A bare no puedor: catches any exception and must be the last.
+	- An exception that no handler catches goes on up, with its original line.
+	- An unknown exception name in a handler is an error found before the program runs.
+- Blocks don't make a new scope: changes inside te das cuen stay after it, even when it fails.
 
 Ninth iteration
 ---------------
@@ -221,11 +226,17 @@ Exceptions
 
 >>> al ataquer
 >>> 	te das cuen
+>>> 	al ataquer
 >>> 		// code
+>>> 	hasta luego lucas
 >>> 	no puedor DivisionPorCerorl:
->>> 		al ataquer
->>> 			// exception code
->>> 		hasta luego lucas
+>>> 	al ataquer
+>>> 		// exception code
+>>> 	hasta luego lucas
+>>> 	no puedor:
+>>> 	al ataquer
+>>> 		// any other exception
+>>> 	hasta luego lucas
 >>> hasta luego lucas
 
 Full example

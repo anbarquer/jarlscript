@@ -13,6 +13,7 @@
 ## Adding a feature
 
 1. **Grammar:** add the rule to `jarl.lark`. Name the result with `-> alias`, and add a precedence layer with `?rule` so single-child nodes collapse. Keywords are string literals in the grammar, so they are case-sensitive and use exactly one space. The lexer is `basic`, so a multi-word keyword whose first word could be a name (`hasta luego lucas`, `te habla ...`) needs its own terminal with priority 2, like `_END.2`, or `NAME` takes the first word.
+   - A keyword that continues a statement on a later line, like `no puedor` after a `te das cuen` block, can't follow plain `_NL+`: LALR sees a newline and can't tell it from the end of the statement. Make the keyword's terminal swallow the newlines before it, like `NO_PUEDOR.2: /(\r?\n[ \t]*)+no puedor/`. `no puede se` will need the same.
 2. **Evaluator:** add a method with the alias name to `Evaluator` in `jarl.py`. It receives the tree, and evaluates children with `self.visit(child)`.
    - Check operand types with `self.numeric(tree, child)` / `self.boolean(tree, child)`, or a new helper in the same style.
    - Extend `type_name` when you add a type.

@@ -6,8 +6,8 @@ The full design, syntax and roadmap is `docs/draft.txt`, imported here:
 
 ## Status
 
-- **Done:** iteration 1 (booleans), 2 (calculator), 3 (variables, `++`, `--`, comparisons), 4 (strings) 5 (input/output), 6 (sets) and 7 (lists). Iterations 4 and 5 were swapped so input has strings to return.
-- **Next:** iteration 8 (try/catch).
+- **Done:** iteration 1 (booleans), 2 (calculator), 3 (variables, `++`, `--`, comparisons), 4 (strings) 5 (input/output), 6 (sets), 7 (lists) and 8 (try/catch). Iterations 4 and 5 were swapped so input has strings to return.
+- **Next:** iteration 9 (loops).
 - When you write JarlScript for a user, use only features that are implemented. Otherwise say which iteration brings the feature.
 - The draft's examples are not runnable as written:
   - Drop the `>>>` prefix; it is only how the draft displays code.
@@ -17,7 +17,7 @@ The full design, syntax and roadmap is `docs/draft.txt`, imported here:
 
 | Keyword | Meaning | Iteration | Implemented |
 |---|---|---|---|
-| `al ataquer` / `hasta luego lucas` | Start and end of the program, and of every block | 1 | Program only |
+| `al ataquer` / `hasta luego lucas` | Start and end of the program, and of every block | 1 | Program and `te das cuen` blocks |
 | `jarl` / `cobarde` | true / false | 1 | Yes |
 | `&&`, `\|\|`, `!` | and, or, not | 1 | Yes |
 | `+ - * / %`, unary `-` | Arithmetic | 2 | Yes |
@@ -31,7 +31,7 @@ The full design, syntax and roadmap is `docs/draft.txt`, imported here:
 | `entero() decimal() texto() booleano() reemplazar()` | Built-in functions | 4 | Yes |
 | `te habla un hombre malo de la pradera: expr` | Print | 5 | Yes |
 | `¿comor?: 'prompt'` | Read input as text; the prompt is optional | 5 | Yes |
-| `te das cuen` / `no puedor Nombre:` | try / catch | 8 | No |
+| `te das cuen` / `no puedor Nombre:` / `no puedor:` | try / catch / catch-all | 8 | Yes |
 | `a güan: init, a peich: condición, agromenauer: paso` | for loop | 9 | No |
 | `a can de mor: condición` | while loop | 9 | No |
 | `cuidadin: condición` / `no puede se` | if / else | 10 | No |
@@ -111,6 +111,15 @@ The full design, syntax and roadmap is `docs/draft.txt`, imported here:
   - `==` and `!=` go element by element and respect kinds: `[1] == [jarl]` is `cobarde`, `[1] == [1.0]` is `jarl`. `<` on lists raises `TipoPecador`.
   - `+` concatenates two lists into a new one. They print with texts in quotes: `[1, 'a', [2]]`.
   - A list that contains itself (`l[0] = l`) can't be printed or compared: `run()` prints `Error: recursión infinita...` with no line number.
+- **Try/catch:**
+  - `te das cuen` on its own line, then a block. Then one or more handlers: `no puedor Nombre:` on its own line, then a block. The draft's example without a block for the body is a syntax error.
+  - Handlers are checked in order. A bare `no puedor:` catches anything and must be the last one.
+  - Before the program runs, every handler name is checked: an unknown one, or a bare `no puedor:` that isn't last, prints `Error en la línea N: ...` with a joke, and nothing runs.
+  - An exception no handler catches goes on up with its original line. One raised inside a handler too.
+  - Blocks share the program's variables: what ran in the body before the error stays done.
+  - The handler can't read the error's message.
+  - The `Error: recursión infinita` of a list that contains itself isn't a JarlScript exception and can't be caught.
+  - `no puedor` where no handler fits gets a syntax error that points at the end of the line before it.
 - **Built-in functions:**
   - `entero(x)`, `decimal(x)`, `texto(x)`, `booleano(x)`, `reemplazar(texto, viejo, nuevo)`, `longitud(l)`, `minimo(l)`, `maximo(l)`, `borrar(l, i)`.
   - `longitud` only accepts lists. `minimo`/`maximo` need a non-empty list (else `IndiceFistro`) of only numbers or only texts (else `TipoPecador`).
@@ -130,7 +139,7 @@ The full design, syntax and roadmap is `docs/draft.txt`, imported here:
   - Lines before a runtime error have already printed their output.
 - **Exceptions:**
   - Implemented so far: `DivisionPorCerorl` (`/` or `%` by zero), `TipoPecador`, `VariableCobarde` (undeclared variable), `VariableRepetidorl` (declared twice; not in the original draft), `PecadorDesconocido` (unknown function) and `IndiceFistro` (bad list index). All of the draft's exceptions exist now.
-  - Catching them with `te das cuen` / `no puedor` comes in iteration 8.
+  - All of them can be caught with `te das cuen` / `no puedor`.
 
 ## Open decisions
 
