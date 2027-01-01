@@ -1,0 +1,13 @@
+al ataquer
+te habla un hombre malo de la pradera: 'Hola, fistro'
+te habla un hombre malo de la pradera: 1 + 2
+'This is an output'
+fistro nombre = ¿comor?: 'Dime tu nombre: '
+te habla un hombre malo de la pradera: 'Hasta luego, ' + nombre
+fistro edad = entero(¿comor?: 'Edad: ') + 1
+edad
+fistro sin_prompt = ¿comor?:
+sin_prompt + '!'
+fistro vacio = ¿comor?:
+vacio == ''
+hasta luego lucas

@@ -1,0 +1,116 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual environments
+app/.env
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# PyCharm
+.idea/
+.run/
+
+# VSCode
+.vscode/
+
+# Testing
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+coverage.xml
+*.cover
+*.log
+
+# Type checking
+.mypy_cache/
+.dmypy.json
+dmypy.json
+.pytype/
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# Distribution / packaging
+*.whl
+*.tar.gz
+
+# Build artifacts
+*.spec
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Backup files
+*~
+*.bak
+*.swp
+*.swo
+
+# Temporary files
+tmp/
+temp/
+backups/
+
+# Local configuration
+local_config.py
+.env
+.env.local
+/.python-version
+
+# Sonar
+.sonar
+
+# app specific
+generated
+
+# Cognito Local emulator state — materialized from docker/cognito/seed/ by `make cognito-init`
+docker/cognito/state/
+
+# AI specific — everything under .claude/ and openspec/ is versioned on purpose
+# (shared rules, skills, commands and the OpenSpec install). The exceptions are
+# per-developer local state: permissions and MCP opt-ins in settings.local.json,
+# the scheduler's runtime lock, and personal (non-shared) local commands.
+.claude/settings.local.json
+.claude/scheduled_tasks.lock
+.claude/commands/local/
+
+# Ruff
+.ruff_cache
+
+# import-linter
+.import_linter_cache/
+
+# Schemathesis / Hypothesis
+.schemathesis/
+.hypothesis/
+

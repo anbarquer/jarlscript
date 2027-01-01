@@ -1,0 +1,70 @@
+al ataquer
+te das cuen
+al ataquer
+    'antes'
+    1 / 0
+    'nunca'
+hasta luego lucas
+no puedor DivisionPorCerorl:
+al ataquer
+    'división por cero'
+hasta luego lucas
+
+te das cuen
+al ataquer
+    1 + jarl
+hasta luego lucas
+
+no puedor DivisionPorCerorl:
+al ataquer
+    'no'
+hasta luego lucas
+no puedor TipoPecador:
+al ataquer
+    'tipo'
+hasta luego lucas
+no puedor:
+al ataquer
+    'cualquiera'
+hasta luego lucas
+
+te das cuen
+al ataquer
+    [][0]
+hasta luego lucas
+no puedor TipoPecador:
+al ataquer
+    'no'
+hasta luego lucas
+no puedor:
+al ataquer
+    'cualquiera'
+hasta luego lucas
+
+fistro x = 0
+te das cuen
+al ataquer
+    te das cuen
+    al ataquer
+        x = 1
+        y
+    hasta luego lucas
+    no puedor TipoPecador:
+    al ataquer
+        'no'
+    hasta luego lucas
+hasta luego lucas
+no puedor VariableCobarde:
+al ataquer
+    'de fuera, x = ' + x
+hasta luego lucas
+
+te das cuen
+al ataquer
+    'sin error'
+hasta luego lucas
+no puedor:
+al ataquer
+    'no'
+hasta luego lucas
+hasta luego lucas

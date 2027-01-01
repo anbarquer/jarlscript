@@ -1,0 +1,15 @@
+al ataquer
+jarl
+cobarde
+!jarl
+!!jarl
+jarl && cobarde
+jarl && jarl
+cobarde || jarl
+cobarde || cobarde
+jarl || cobarde && cobarde
+(jarl || cobarde) && cobarde
+!(cobarde || cobarde)
+
+  ! ( jarl && ( cobarde || jarl ) )
+hasta luego lucas

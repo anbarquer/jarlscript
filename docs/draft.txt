@@ -1,0 +1,271 @@
+JarlScript draft
+----------------
+
+Language
+--------
+
+- This language will be dynamically strongly typed and interpreted. The files will have the ".jarl" extension.
+- Ducktypinginsh Python style: variables can hold any type and can change type.
+- Source files are UTF-8 (Spanish characters like ¿, ü, ñ, á are allowed).
+- Keywords are case-sensitive and all lowercase.
+- No statement terminators: one statement per line, like Python.
+- All the code must be hosted in a GitHub public repository.
+- Maybe create a wep app with an online interpreter?
+
+Roadmap
+--------
+
+First iteration
+---------------
+Boolean algebra.
+- Add boolean types: jarl (true) and cobarde (false).
+- Logical operations:
+	- and (&&), or (||), not (!)
+- Parenthesis grouping.
+
+Second iteration
+---------------
+Calculator.
+- Add integer and float types.
+- Arithmetic operations
+	- add (+), sub (-), div (/), multiply (*), module (%), negation (-x).
+	- div always returns a decimal: 7 / 2 == 3.5, 8 / 2 == 4.0
+
+Third iteration
+----------------
+Symbol table: create an in memory structure that saves all the user created variables.
+- increment (x++) and decrement (x--): they need a variable to change.
+- Declare with fistro x = value, change with x = value.
+	- fistro x when x already exists raises VariableRepetidorl.
+	- Reading, assigning or incrementing an undeclared variable raises VariableCobarde.
+- x++ and x-- are statements, not expressions: 1 + x++ is a syntax error. They only accept numbers.
+- Names are letters (Unicode allowed, e.g. año), digits and _, not starting with a digit. Keywords are reserved.
+- Comparison operators: ==, !=, <, >, <=, >=. They return jarl or cobarde.
+	- == and != compare numbers with numbers and booleans with booleans: 1 == jarl raises TipoPecador.
+	- <, >, <=, >= only accept numbers.
+	- They don't chain: 1 < 2 < 3 is a syntax error.
+
+Fourth iteration
+----------------
+- Add strings.
+- String functions:
+	-  concatenate, substract, replace and compare.
+	- substract removes every occurrence: 'hola mundo' - 'o' == 'hla mund'
+	- different types concatenation: string + <integer|boolean|float>, only when one side is a string.
+	  Mixing other types is an error: 1 + jarl raises TipoPecador.
+- Strings use single quotes: 'Shurmano'. Escapes: \' \\ \n. A string can't span lines.
+- replace is a built-in function: reemplazar('hola mundo', 'o', 'a') == 'hala munda'.
+- compare: == and != between strings, and <, >, <=, >= in alphabetical order.
+	- Comparing a string with another type raises TipoPecador: 'a' == 1.
+- Conversion functions: entero(), decimal(), texto(), booleano().
+	- entero() and decimal() accept numbers and number texts ('-42', '2.5'). entero(3.9) == 3.
+	- booleano() accepts booleans and the texts 'jarl' and 'cobarde'. texto() accepts anything.
+	- A conversion that can't be done raises TipoPecador: entero('hola'), entero(jarl).
+- Calling a function that doesn't exist raises PecadorDesconocido.
+
+Fifth iteration
+----------------
+- Add input/output.
+- Operations:
+	- input (¿comor?:) and output (te habla un hombre malo de la pradera:).
+	- input is an expression that returns text.
+- Output is a statement: te habla un hombre malo de la pradera: <expression>. It prints any value.
+	- A line that is only an expression also prints it.
+- Input: ¿comor?: <prompt>. The prompt is optional, can be any expression and prints without a newline.
+	- The prompt takes the whole expression after ¿comor?:, so inside a bigger expression input
+	  needs parentheses or a call: entero(¿comor?: 'Edad: ') + 1.
+	- At the end of the input it returns empty text.
+
+Sixth iteration
+---------------
+- Add set type.
+- Operations:
+	- difference, union, intersection, symmetric difference.
+- Sets are written with braces: {1, 2, 3}. {} is the empty set. Duplicates collapse.
+- Operators: a + b union, a * b intersection, a - b difference, a ^ b symmetric difference.
+	- ^ has the precedence of + and -, and works only on sets.
+- Elements can be numbers, strings and booleans, mixed. jarl and 1 are different elements; 1 and 1.0 are the same.
+	- A set inside a set raises TipoPecador.
+- Sets compare with == and != only. They print sorted: booleans, then numbers, then strings in quotes.
+
+Seventh iteration
+-----------------
+- Add list type.
+- Operations:
+	- length, update, delete, concat, compare, min, max.
+- Lists are written with brackets: [1, 'a', jarl]. [] is the empty list. They can hold anything, lists and sets too.
+- Index from 0: l[0]. No negative indexes. A bad index raises IndiceFistro; a non-integer index raises TipoPecador.
+- update: l[i] = value. concat: l1 + l2. length: longitud(l). min and max: minimo(l), maximo(l).
+	- minimo() and maximo() need a non-empty list of only numbers or only strings.
+- delete: borrar(l, i) removes element i in place and returns nothing, so it can only be a statement.
+- compare: == and != only, element by element, respecting types: [1] == [jarl] is cobarde.
+- Lists are shared, like Python: after fistro b = a, b[0] = 9 changes a too.
+- Lists can't go inside sets.
+
+Eighth iteration
+----------------
+- Add try/catch exceptions.
+- Exceptions
+	- DivisionPorCerorl: divide by zero.
+	- IndiceFistro: non declared list/set index.
+	- VariableRepetidorl: variable declared twice.
+	- VariableCobarde: non declared variable.
+	- TipoPecador: operation on the wrong types, e.g. 1 + [1].
+	- PecadorDesconocido: non declared function.
+- The te das cuen body is a block of its own (al ataquer ... hasta luego lucas), like every other block.
+- Any number of no puedor Name: handlers, checked in order. A bare no puedor: catches any exception and must be the last.
+	- An exception that no handler catches goes on up, with its original line.
+	- An unknown exception name in a handler is an error found before the program runs.
+- Blocks don't make a new scope: changes inside te das cuen stay after it, even when it fails.
+
+Ninth iteration
+---------------
+- Add loops.
+- for and while loops.
+
+Tenth iteration
+---------------
+- Add bifurations.
+
+Eleventh iteration
+------------------
+- Add comments: one line and multiline.
+
+Twelfth iteration
+-----------------
+- Add functions
+
+Thirteenth iteration
+--------------------
+- Include code from other files.
+
+Syntax
+------
+
+The ">>>" prefix in the examples is only how they are displayed, it is not part of the syntax.
+
+Script start and finish
+-----------------------
+>>> al ataquer
+// code
+>>> hasta luego lucas
+
+Variables
+---------
+>>> fistro var_1 = 1
+>>> fistro var_2 = 'Shurmano'
+
+Functions
+---------
+Declaration:
+>>> pecador sumar(a, b)
+>>> al ataquer
+>>> 	quietor a + b
+>>> hasta luego lucas
+
+Call:
+>>> sumar(1, 2)
+
+I/O
+---
+- Input:
+>>> fistro nombre = ¿comor?: 'Dime tu nombre'
+// The prompt text is optional. Input always returns text.
+
+- Output:
+>>> te habla un hombre malo de la pradera: 'This is an output'
+>>> 'This is an output'
+
+Loops
+-----
+
+- for
+a güan: <init>, a peich: <condition>, agromenauer: <increment/decrement>
+>>> a güan: fistro ajare = 0, a peich: ajare < 20, agromenauer: ajare++
+>>> al ataquer
+>>> 	// code
+>>> hasta luego lucas
+
+- while
+a can de mor: <condition>
+>>> fistro ajare = 0
+>>> a can de mor: ajare < 10
+>>> al ataquer
+>>> 	ajare++
+>>> 	te habla un hombre malo de la pradera: ajare
+>>> hasta luego lucas
+
+Bifurcation
+-----------
+
+cuidadin: <condition>
+no puede se
+
+>>> fistro ajare = 20
+>>> cuidadin: ajare == 20
+>>> al ataquer
+>>> 	te habla un hombre malo de la pradera: 'Ajare: ' + ajare
+>>> hasta luego lucas
+>>> no puede se
+>>> al ataquer
+>>> 	te habla un hombre malo de la pradera: 'Norl Ajare'
+>>> hasta luego lucas
+
+Return to main program
+----------------------
+
+quietor <expression>
+
+>>> pecador incremental(ajare)
+>>> al ataquer
+>>> 	quietor ajare + 1
+>>> hasta luego lucas
+
+Exceptions
+----------
+
+>>> al ataquer
+>>> 	te das cuen
+>>> 	al ataquer
+>>> 		// code
+>>> 	hasta luego lucas
+>>> 	no puedor DivisionPorCerorl:
+>>> 	al ataquer
+>>> 		// exception code
+>>> 	hasta luego lucas
+>>> 	no puedor:
+>>> 	al ataquer
+>>> 		// any other exception
+>>> 	hasta luego lucas
+>>> hasta luego lucas
+
+Full example
+------------
+
+// main
+>>> al ataquer
+>>> fistro ajare = 1
+>>> fistro ajare_peich = 200
+
+>>> pecador increment(ajare)
+>>> al ataquer
+>>> 	quietor ajare + 1
+>>> hasta luego lucas
+
+>>> a can de mor: ajare < ajare_peich
+>>> al ataquer
+>>> 	ajare = increment(ajare)
+>>> 	cuidadin: ajare % 2 == 0
+>>> 	al ataquer
+>>> 		te habla un hombre malo de la pradera: 'Ajare even'
+>>> 	hasta luego lucas
+>>> 	no puede se
+>>> 	al ataquer
+>>> 		te habla un hombre malo de la pradera: 'Ajare odd'
+>>> 	hasta luego lucas
+>>> hasta luego lucas
+>>> hasta luego lucas
+
+Exception messages
+------------------
+In every exception a Chiquito's famous joke will be displayed.
